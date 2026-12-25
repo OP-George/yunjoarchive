@@ -1,14 +1,15 @@
 "use client";
 
-import { FormEvent, useMemo, useState } from "react";
+import { FormEvent, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { useAuth } from "@/components/auth-provider";
 import { useCart } from "@/components/cart-provider";
 import { formatPrice } from "@/lib/price";
 import { site } from "@/lib/site";
-import { ORDER_STORAGE_KEY, type CheckoutInfo } from "@/lib/order";
+import { ORDER_STORAGE_KEY, type CheckoutInfo, type OrderRecord } from "@/lib/order";
 
 const emptyCustomer: CheckoutInfo = {
   name: "",
@@ -22,9 +23,21 @@ const emptyCustomer: CheckoutInfo = {
 
 export default function CheckoutPage() {
   const router = useRouter();
-  const { items, subtotal } = useCart();
+  const { items, subtotal, clear } = useCart();
+  const { user } = useAuth();
   const [customer, setCustomer] = useState<CheckoutInfo>(emptyCustomer);
   const [agree, setAgree] = useState(false);
+  const [error, setError] = useState("");
+  const [pending, setPending] = useState(false);
+
+  useEffect(() => {
+    if (!user) return;
+    setCustomer((current) => ({
+      ...current,
+      name: current.name || user.name,
+      email: current.email || user.email,
+    }));
+  }, [user]);
 
   const shipping = useMemo(
     () =>
@@ -35,14 +48,33 @@ export default function CheckoutPage() {
   );
   const total = subtotal + shipping;
 
-  const onSubmit = (event: FormEvent) => {
+  const onSubmit = async (event: FormEvent) => {
     event.preventDefault();
-    if (!agree || items.length === 0) return;
-    sessionStorage.setItem(
-      ORDER_STORAGE_KEY,
-      JSON.stringify({ items, customer, subtotal, shipping, total })
-    );
-    router.push("/checkout/pay");
+    if (!agree || items.length === 0 || pending) return;
+    setPending(true);
+    setError("");
+    try {
+      const response = await fetch("/api/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ items, customer }),
+      });
+      const data = (await response.json()) as {
+        order?: OrderRecord;
+        error?: string;
+      };
+      if (!response.ok || !data.order) {
+        setError(data.error ?? "주문을 저장하지 못했습니다.");
+        return;
+      }
+      sessionStorage.setItem(ORDER_STORAGE_KEY, JSON.stringify(data.order));
+      clear();
+      router.push("/checkout/pay");
+    } catch {
+      setError("주문을 저장하지 못했습니다.");
+    } finally {
+      setPending(false);
+    }
   };
 
   return (
@@ -143,9 +175,23 @@ export default function CheckoutPage() {
               </span>
             </label>
 
+            {error ? (
+              <p className="text-[0.75rem] text-[color:var(--muted)]">{error}</p>
+            ) : null}
+
+            {!user ? (
+              <p className="text-[0.72rem] leading-[1.7] text-[color:var(--faint)]">
+                주문 내역을 다시 확인하려면{" "}
+                <Link href="/login?next=/checkout" className="underline underline-offset-2">
+                  로그인
+                </Link>
+                해 주세요. 비회원으로도 주문할 수 있습니다.
+              </p>
+            ) : null}
+
             <button
               type="submit"
-              disabled={!agree}
+              disabled={!agree || pending}
               className="bg-foreground px-5 py-2.5 text-[0.78rem] tracking-[0.04em] text-white disabled:opacity-40"
             >
               결제하기

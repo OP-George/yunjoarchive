@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Cormorant_Garamond, DM_Sans, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Background } from "@/components/background";
+import { AuthProvider } from "@/components/auth-provider";
 import { CartProvider } from "@/components/cart-provider";
 
 const dmSans = DM_Sans({
@@ -124,7 +125,9 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col overflow-x-hidden bg-background text-foreground selection:bg-neutral-900 selection:text-white">
         <Background />
-        <CartProvider>{children}</CartProvider>
+        <AuthProvider>
+          <CartProvider>{children}</CartProvider>
+        </AuthProvider>
       </body>
     </html>
   );

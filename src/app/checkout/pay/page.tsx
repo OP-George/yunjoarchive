@@ -38,6 +38,7 @@ export default function CheckoutPayPage() {
           </div>
         ) : (
           <div className="mt-10 space-y-6 text-[0.8rem] text-[color:var(--muted)]">
+            {order.id ? <p className="text-foreground">{order.id}</p> : null}
             <p>
               {order.customer.name} · {order.customer.phone}
             </p>

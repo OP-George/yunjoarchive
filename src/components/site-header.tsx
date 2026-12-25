@@ -2,11 +2,13 @@
 
 import Link from "next/link";
 import { site } from "@/lib/site";
+import { useAuth } from "@/components/auth-provider";
 import { useCart } from "@/components/cart-provider";
 
 export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
   const tone = overlay ? "text-white" : "text-foreground";
   const { count } = useCart();
+  const { user } = useAuth();
 
   return (
     <header
@@ -37,12 +39,20 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
             ))}
           </nav>
 
-          <Link
-            href="/cart"
-            className={`relative z-10 text-[0.78rem] lowercase tracking-[0.04em] transition-opacity hover:opacity-55 ${tone}`}
-          >
-            cart{count > 0 ? ` ${count}` : ""}
-          </Link>
+          <div className="relative z-10 flex items-center gap-4">
+            <Link
+              href={user ? "/account" : "/login"}
+              className={`text-[0.78rem] lowercase tracking-[0.04em] transition-opacity hover:opacity-55 ${tone}`}
+            >
+              {user ? "account" : "login"}
+            </Link>
+            <Link
+              href="/cart"
+              className={`text-[0.78rem] lowercase tracking-[0.04em] transition-opacity hover:opacity-55 ${tone}`}
+            >
+              cart{count > 0 ? ` ${count}` : ""}
+            </Link>
+          </div>
         </div>
       </div>
     </header>

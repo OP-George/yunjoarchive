@@ -75,6 +75,7 @@ export default function TermsPage() {
                 <h2 className={headingClass}>제5조 (주문과 결제)</h2>
                 <ul className={`${listClass} list-disc pl-5`}>
                   <li>이용자는 비회원으로도 상품을 주문할 수 있습니다.</li>
+                  <li>회원은 로그인한 뒤 계정에서 주문 내역을 확인할 수 있습니다.</li>
                   <li>결제 금액은 상품 금액과 배송비를 합한 금액입니다.</li>
                   <li>결제는 판매자가 제공하는 전자결제 수단을 통해 이루어집니다.</li>
                   <li>판매자는 카드번호 등 결제 정보를 직접 저장하지 않습니다.</li>

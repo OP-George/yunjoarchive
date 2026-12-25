@@ -57,6 +57,7 @@ export default function PrivacyPage() {
                 </p>
                 <ul className={`${listClass} list-disc pl-5`}>
                   <li>문의 접수 및 답변 회신</li>
+                  <li>회원 가입, 로그인, 주문 내역 확인</li>
                   <li>상품 주문, 결제, 배송, 교환·환불 처리</li>
                   <li>제품 구매 상담 및 제작 의뢰 처리</li>
                   <li>협업·파트너십 제안 검토 및 회신</li>
@@ -68,6 +69,7 @@ export default function PrivacyPage() {
                 <h2 className={headingClass}>2. 수집하는 개인정보의 항목</h2>
                 <ul className={`${listClass} list-disc pl-5`}>
                   <li>문의: 이름, 이메일 주소, 문의 내용</li>
+                  <li>회원: 이름, 이메일 주소, 비밀번호</li>
                   <li>주문·배송: 이름, 연락처, 이메일, 주소, 주문 상품, 결제 금액</li>
                   <li>선택 항목: 회사명, 전화번호, SNS 계정, 배송 메모</li>
                 </ul>
@@ -82,7 +84,7 @@ export default function PrivacyPage() {
                 <h2 className={headingClass}>3. 개인정보의 처리 및 보유 기간</h2>
                 <p className={bodyClass}>
                   문의 정보는 처리 완료 후 <strong className="font-medium text-foreground">3개월 이내</strong>에 파기합니다.
-                  주문·결제·배송 정보는 관련 법령에서 정한 기간 동안 보관합니다.
+                  회원 정보는 회원 탈퇴 시까지 보관하며, 주문·결제·배송 정보는 관련 법령에서 정한 기간 동안 보관합니다.
                 </p>
                 <ul className={`${listClass} list-disc pl-5`}>
                   <li>계약 또는 청약철회 등에 관한 기록: 5년</li>
@@ -195,9 +197,9 @@ export default function PrivacyPage() {
               <div className={sectionClass}>
                 <h2 className={headingClass}>10. 쿠키(Cookie) 운용에 관한 사항</h2>
                 <p className={bodyClass}>
-                  운영자는 광고 목적의 쿠키를 사용하지 않습니다. 장바구니와 주문 확인을 위해
-                  브라우저의 로컬 저장소와 세션 저장소를 사용하며, 이용자가 브라우저 데이터를
-                  삭제하면 해당 정보도 함께 삭제됩니다.
+                  운영자는 광고 목적의 쿠키를 사용하지 않습니다. 로그인 유지를 위해 세션 쿠키를
+                  사용하고, 장바구니와 주문 확인을 위해 브라우저의 로컬 저장소와 세션 저장소를
+                  사용합니다. 이용자가 브라우저 데이터를 삭제하면 해당 정보도 함께 삭제됩니다.
                 </p>
               </div>
 
