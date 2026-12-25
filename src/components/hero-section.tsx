@@ -11,7 +11,7 @@ export function HeroSection() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-        className="relative h-[82svh] max-h-[760px] min-h-[480px] w-full overflow-hidden bg-neutral-100"
+        className="relative h-[100svh] w-full overflow-hidden bg-neutral-100"
       >
         <Image
           src={site.heroImageSrc}
