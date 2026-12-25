@@ -1,41 +1,93 @@
+import Image from "next/image";
 import Link from "next/link";
-import { Container } from "@/components/container";
-import { InstagramIcon } from "@/components/icons";
 import { site } from "@/lib/site";
 
 export function SiteFooter() {
+  const { business } = site;
+
   return (
     <footer>
-      <Container>
-        <div className="flex flex-col items-center gap-3 border-t border-[color:var(--border)] py-7 text-[0.7rem] text-[color:var(--faint)] sm:flex-row sm:items-center sm:justify-between">
-          <p className="lowercase">
-            © {new Date().getFullYear()} {site.name}, All rights reserved.
+      <div className="mx-auto w-full max-w-6xl px-5 pb-12 pt-10 sm:px-8 sm:pb-16">
+        <div className="flex justify-center">
+          <Link href="/" className="shrink-0" aria-label={site.name}>
+            <Image
+              src="/logo.jpg"
+              alt="yunjoarchive"
+              width={72}
+              height={72}
+              className="h-14 w-14 object-contain sm:h-16 sm:w-16"
+            />
+          </Link>
+        </div>
+
+        <nav className="mt-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[0.72rem] text-[color:var(--muted)]">
+          <Link href="/about" className="lowercase transition-colors hover:text-foreground">
+            about
+          </Link>
+          <Link href="/work" className="lowercase transition-colors hover:text-foreground">
+            shop
+          </Link>
+          <Link href="/news" className="lowercase transition-colors hover:text-foreground">
+            news
+          </Link>
+          <Link href="/contact" className="lowercase transition-colors hover:text-foreground">
+            contact
+          </Link>
+          <Link href="/terms" className="transition-colors hover:text-foreground">
+            이용약관
+          </Link>
+          <Link href="/privacy" className="transition-colors hover:text-foreground">
+            개인정보처리방침
+          </Link>
+          <Link href="/shipping" className="transition-colors hover:text-foreground">
+            배송·교환·환불
+          </Link>
+          <a
+            href={business.ftcUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="transition-colors hover:text-foreground"
+          >
+            사업자정보확인
+          </a>
+        </nav>
+
+        <div className="mt-5 space-y-1 text-center text-[0.68rem] leading-relaxed text-[color:var(--faint)]">
+          <p>
+            상호: {business.name}
+            {" | "}
+            대표: {business.representative}
+            {" | "}
+            개인정보관리책임자: {business.representative}
+            {" | "}
+            이메일:{" "}
+            <a href={`mailto:${site.email}`} className="transition-colors hover:text-foreground">
+              {site.email}
+            </a>
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-            <Link
-              href="/terms"
-              className="lowercase transition-colors hover:text-foreground"
-            >
-              terms
-            </Link>
-            <Link
-              href="/privacy"
-              className="lowercase transition-colors hover:text-foreground"
-            >
-              privacy
-            </Link>
+          <p>
+            주소: {business.address} ({business.postalCode})
+            {" | "}
+            사업자등록번호:{" "}
             <a
-              href={site.instagram}
+              href={business.ftcUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 lowercase transition-colors hover:text-foreground"
+              className="transition-colors hover:text-foreground"
             >
-              <InstagramIcon className="h-3.5 w-3.5" />
-              @yunjoarchive
+              {business.registrationNumber}
             </a>
-          </div>
+            {" | "}
+            통신판매: {business.mailOrderNumber}
+            {" | "}
+            호스팅 제공자: {business.hostingProvider}
+          </p>
         </div>
-      </Container>
+
+        <p className="mt-6 text-center text-[0.68rem] lowercase text-[color:var(--faint)]">
+          © {new Date().getFullYear()} {site.name}
+        </p>
+      </div>
     </footer>
   );
 }

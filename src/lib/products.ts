@@ -10,6 +10,8 @@ export type ShopItem = {
   imageSrc: string;   // URL-encoded path for next/image
   detailSlug: string; // CSV F열: detail 폴더 이름
   description?: string;
+  price?: number;
+  soldOut: boolean;
   /** true = 메인 페이지 대표 노출 대상 (CSV A열 O) */
   featured: boolean;
 };
@@ -44,8 +46,17 @@ export function getProducts(): ShopItem[] {
     const parts = line.split(",");
     if (parts.length < 6) continue;
 
-    const [displayRaw, numRaw, categoryRaw, titleRaw, imageRaw, detailRaw, ...descParts] =
-      parts;
+    const [
+      displayRaw,
+      numRaw,
+      categoryRaw,
+      titleRaw,
+      imageRaw,
+      detailRaw,
+      descriptionRaw = "",
+      priceRaw = "",
+      soldOutRaw = "",
+    ] = parts;
 
     const filename = imageRaw.trim();
     // 경로 구분자(/)는 유지하고, 각 세그먼트의 한글·공백만 인코딩
@@ -63,13 +74,17 @@ export function getProducts(): ShopItem[] {
       )
       .join("/");
 
+    const price = Number(priceRaw.trim());
+
     items.push({
       id: Number(numRaw.trim()),
       title: titleRaw.trim(),
       category: toCategory(categoryRaw),
       imageSrc: `/products/images/${encodedFilename}`,
       detailSlug: detailRaw.trim(),
-      description: descParts.join(",").trim() || undefined,
+      description: descriptionRaw.trim() || undefined,
+      price: Number.isFinite(price) && priceRaw.trim() ? price : undefined,
+      soldOut: soldOutRaw.trim().toUpperCase() === "O",
       featured: displayRaw.trim() === "O",
     });
   }

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { type ShopItem } from "@/lib/products";
+import { formatPrice } from "@/lib/price";
 
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -45,6 +46,16 @@ export function WorkProductCard({ item }: { item: ShopItem }) {
         <h3 className="text-[0.88rem] font-medium tracking-tight text-foreground transition-opacity duration-500 group-hover:opacity-55">
           {item.title}
         </h3>
+        {formatPrice(item.price) && (
+          <p className="text-[0.75rem] text-[color:var(--muted)]">
+            {formatPrice(item.price)}
+          </p>
+        )}
+        {item.soldOut && (
+          <p className="text-[0.68rem] lowercase tracking-wide text-[color:var(--faint)]">
+            sold out
+          </p>
+        )}
       </div>
     </motion.a>
   );

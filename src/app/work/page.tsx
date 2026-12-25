@@ -21,7 +21,7 @@ export default async function WorkPage({
     ? (raw as FilterValue)
     : "All";
 
-  const allItems = getProducts();
+  const allItems = getProducts().filter((item) => item.price != null);
   const items =
     activeCategory === "All"
       ? allItems

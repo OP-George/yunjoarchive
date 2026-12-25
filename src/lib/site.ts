@@ -21,8 +21,25 @@ export const site = {
   name: "yunjoarchive",
   role: "Creator",
   location: "Daejeon, KR",
-  email: "you@example.com",
+  email: "yunjoarchive@naver.com",
   instagram: "https://instagram.com/yunjoarchive",
+  business: {
+    name: "윤조아카이브",
+    representative: "장윤정",
+    registrationNumber: "533-34-01727",
+    mailOrderNumber: "2026-대전서구-0527",
+    taxType: "간이과세자",
+    postalCode: "34333",
+    address: "대전광역시 대덕구 덕암로125번안길 108",
+    ftcUrl: "https://www.ftc.go.kr/bizCommPop.do?wrkr_no=5333401727",
+    hostingProvider: "Vercel Inc.",
+  },
+  shipping: {
+    fee: 3000,
+    freeThreshold: 30000,
+    dispatch: "결제 확인 후 2~5영업일 이내 발송",
+    carrier: "택배",
+  },
   intro:
     "좋아하는 것들에 둘러싸인 삶과 그 경험의 중요성을 믿습니다.",
   heroTagline:
@@ -31,10 +48,10 @@ export const site = {
   heroImageSrc: "/hero.jpg",
   heroImageAlt: "Warm breakfast table with coffee and natural light",
   nav: [
-    { label: "about",   href: "/#about" },
-    { label: "work",    href: "/work" },
+    { label: "about",   href: "/about" },
+    { label: "shop",    href: "/work" },
     { label: "news",    href: "/news" },
-    { label: "contact", href: "/contact", accent: true },
+    { label: "contact", href: "/contact" },
   ] satisfies NavItem[],
   news: [
     {

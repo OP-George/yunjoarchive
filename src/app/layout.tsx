@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { DM_Sans, Geist_Mono } from "next/font/google";
+import { Cormorant_Garamond, DM_Sans, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Background } from "@/components/background";
+import { CartProvider } from "@/components/cart-provider";
 
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
@@ -14,6 +15,12 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
+  subsets: ["latin"],
+  weight: ["400", "500"],
+});
+
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://yunjoarchive.com";
 
 export const metadata: Metadata = {
@@ -22,7 +29,7 @@ export const metadata: Metadata = {
     default: "yunjoarchive",
     template: "%s · yunjoarchive",
   },
-  description: "윤조아카이브 - 수제 도자기 포트폴리오",
+  description: "윤조아카이브 - 핸드메이드 도자기 숍",
   keywords: ["수공예", "핸드메이드", "핸드메이드 도자기", "수제 도자기", "도자기", "세라믹", "윤조아카이브"],
   icons: {
     icon: [{ url: "/icon.png", type: "image/png" }],
@@ -37,20 +44,20 @@ export const metadata: Metadata = {
     url: BASE_URL,
     siteName: "yunjoarchive",
     title: "yunjoarchive",
-    description: "윤조아카이브 - 수제 도자기 포트폴리오",
+    description: "윤조아카이브 - 핸드메이드 도자기 숍",
     images: [
       {
         url: "/hero.jpg",
         width: 1200,
         height: 630,
-        alt: "yunjoarchive - 핸드메이드 도자기 포트폴리오",
+        alt: "yunjoarchive - 핸드메이드 도자기 숍",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
     title: "yunjoarchive",
-    description: "윤조아카이브 - 수제 도자기 포트폴리오",
+    description: "윤조아카이브 - 핸드메이드 도자기 숍",
     images: ["/hero.jpg"],
   },
 };
@@ -74,10 +81,17 @@ const jsonLd = [
     "@type": "LocalBusiness",
     name: "yunjoarchive",
     alternateName: "윤조아카이브",
-    description: "윤조아카이브 - 수제 도자기 포트폴리오",
+    description: "윤조아카이브 - 핸드메이드 도자기 숍",
     url: BASE_URL,
     email: "yunjoarchive@naver.com",
     image: `${BASE_URL}/hero.jpg`,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "덕암로125번안길 108",
+      addressLocality: "대전광역시 대덕구",
+      postalCode: "34333",
+      addressCountry: "KR",
+    },
     founder: { "@type": "Person", name: "장윤정" },
     sameAs: [
       "https://instagram.com/yunjoarchive",
@@ -99,7 +113,7 @@ export default function RootLayout({
   return (
     <html
       lang="ko"
-      className={`${dmSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${dmSans.variable} ${geistMono.variable} ${cormorant.variable} h-full antialiased`}
     >
       <head>
         <script
@@ -109,7 +123,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col overflow-x-hidden bg-background text-foreground selection:bg-neutral-900 selection:text-white">
         <Background />
-        {children}
+        <CartProvider>{children}</CartProvider>
       </body>
     </html>
   );

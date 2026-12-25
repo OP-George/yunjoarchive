@@ -1,57 +1,50 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { fadeUp, stagger } from "@/components/motion";
+import Link from "next/link";
 import { site } from "@/lib/site";
-import { Container } from "@/components/container";
+import { useCart } from "@/components/cart-provider";
 
-const enter = {
-  hidden: {},
-  show: {
-    transition: { staggerChildren: 0.1, delayChildren: 0.08 },
-  },
-};
+export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
+  const tone = overlay ? "text-white" : "text-foreground";
+  const { count } = useCart();
 
-export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-30 bg-background/80 backdrop-blur-md">
-      <Container>
-        <motion.div
-          className="flex h-16 items-center justify-between gap-4 sm:h-[4.25rem]"
-          variants={enter}
-          initial="hidden"
-          animate="show"
+    <header
+      className={
+        overlay
+          ? "absolute inset-x-0 top-0 z-30"
+          : "bg-background"
+      }
+    >
+      <div className="mx-auto flex w-full max-w-6xl flex-col items-center px-5 pb-5 pt-8 sm:px-8 sm:pt-10">
+        <Link
+          href="/"
+          className={`font-serif text-[1.65rem] font-normal tracking-[0.04em] sm:text-[1.9rem] ${tone}`}
         >
-          <motion.a
-            href="/"
-            variants={fadeUp}
-            className="shrink-0 text-[0.95rem] font-semibold lowercase tracking-tight text-foreground"
-          >
-            {site.name}
-          </motion.a>
-          <motion.div
-            className="flex max-w-[calc(100%-6rem)] flex-wrap items-center justify-end gap-x-3 gap-y-2 sm:max-w-none sm:gap-x-5 md:gap-x-6"
-            variants={stagger}
-            initial="hidden"
-            animate="show"
-          >
+          {site.name}
+        </Link>
+
+        <div className="mt-5 flex w-full flex-col items-center gap-3 sm:mt-6 sm:flex-row sm:justify-between">
+          <nav className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 sm:justify-start">
             {site.nav.map((item) => (
-              <motion.a
+              <Link
                 key={item.label}
                 href={item.href}
-                variants={fadeUp}
-                className={
-                  item.accent
-                    ? "text-[0.8rem] text-[color:var(--accent)] transition-opacity hover:opacity-80"
-                    : "text-[0.8rem] lowercase text-foreground transition-opacity hover:opacity-65"
-                }
+                className={`text-[0.78rem] lowercase tracking-[0.04em] transition-opacity hover:opacity-55 ${tone}`}
               >
                 {item.label}
-              </motion.a>
+              </Link>
             ))}
-          </motion.div>
-        </motion.div>
-      </Container>
+          </nav>
+
+          <Link
+            href="/cart"
+            className={`text-[0.78rem] lowercase tracking-[0.04em] transition-opacity hover:opacity-55 ${tone}`}
+          >
+            cart{count > 0 ? ` ${count}` : ""}
+          </Link>
+        </div>
+      </div>
     </header>
   );
 }

@@ -5,7 +5,7 @@ import { WorkLayoutHeader } from "@/components/work-layout-header";
 import { getProducts } from "@/lib/products";
 
 export default function WorkLayout({ children }: { children: React.ReactNode }) {
-  const products = getProducts();
+  const products = getProducts().filter((item) => item.price != null);
 
   return (
     <div className="min-h-full">

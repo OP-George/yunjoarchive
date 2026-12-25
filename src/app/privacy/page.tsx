@@ -5,7 +5,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 
 export const metadata: Metadata = {
-  title: "개인정보취급방침",
+  title: "개인정보처리방침",
 };
 
 const sectionClass = "space-y-3";
@@ -30,7 +30,7 @@ export default function PrivacyPage() {
                 yunjoarchive
               </p>
               <h1 className="text-[2rem] font-semibold tracking-[-0.03em] text-foreground sm:text-[2.6rem]">
-                개인정보취급방침
+                개인정보처리방침
               </h1>
             </div>
           </div>
@@ -40,7 +40,7 @@ export default function PrivacyPage() {
             <div className="mb-10 space-y-2">
               <p className={bodyClass}>
                 yunjoarchive(이하 &ldquo;운영자&rdquo;)는 이용자의 개인정보를 중요하게 생각하며,
-                「개인정보 보호법」 및 관련 법령을 준수합니다. 본 방침은 2026년 4월 1일부터 시행됩니다.
+                「개인정보 보호법」 및 관련 법령을 준수합니다. 본 방침은 2026년 12월 25일부터 시행됩니다.
               </p>
             </div>
 
@@ -56,6 +56,7 @@ export default function PrivacyPage() {
                 </p>
                 <ul className={`${listClass} list-disc pl-5`}>
                   <li>문의 접수 및 답변 회신</li>
+                  <li>상품 주문, 결제, 배송, 교환·환불 처리</li>
                   <li>제품 구매 상담 및 제작 의뢰 처리</li>
                   <li>협업·파트너십 제안 검토 및 회신</li>
                 </ul>
@@ -65,12 +66,13 @@ export default function PrivacyPage() {
               <div className={sectionClass}>
                 <h2 className={headingClass}>2. 수집하는 개인정보의 항목</h2>
                 <ul className={`${listClass} list-disc pl-5`}>
-                  <li>필수 항목: 이름, 이메일 주소, 문의 내용</li>
-                  <li>선택 항목: 회사명, 전화번호, SNS 계정</li>
+                  <li>문의: 이름, 이메일 주소, 문의 내용</li>
+                  <li>주문·배송: 이름, 연락처, 이메일, 주소, 주문 상품, 결제 금액</li>
+                  <li>선택 항목: 회사명, 전화번호, SNS 계정, 배송 메모</li>
                 </ul>
                 <p className={bodyClass}>
-                  문의 양식 제출 시 위 항목이 수집되며, 선택 항목 미입력 시에도 서비스 이용에
-                  불이익은 없습니다.
+                  결제 과정에서 카드번호 등 결제 정보는 전자결제대행사(PG)가 처리하며,
+                  운영자는 카드번호를 직접 저장하지 않습니다.
                 </p>
               </div>
 
@@ -78,13 +80,13 @@ export default function PrivacyPage() {
               <div className={sectionClass}>
                 <h2 className={headingClass}>3. 개인정보의 처리 및 보유 기간</h2>
                 <p className={bodyClass}>
-                  수집된 개인정보는 문의 접수·처리·회신 완료 후 <strong className="font-medium text-foreground">3개월 이내</strong>에 파기합니다.
-                  단, 관련 법령에 의해 보존이 필요한 경우에는 해당 법령에서 정한 기간 동안
-                  보관합니다.
+                  문의 정보는 처리 완료 후 <strong className="font-medium text-foreground">3개월 이내</strong>에 파기합니다.
+                  주문·결제·배송 정보는 관련 법령에서 정한 기간 동안 보관합니다.
                 </p>
                 <ul className={`${listClass} list-disc pl-5`}>
-                  <li>전자상거래 계약 또는 청약 철회 기록: 5년 (전자상거래 등에서의 소비자보호에 관한 법률)</li>
-                  <li>소비자 불만 또는 분쟁 처리 기록: 3년</li>
+                  <li>계약 또는 청약철회 등에 관한 기록: 5년</li>
+                  <li>대금결제 및 재화 등의 공급에 관한 기록: 5년</li>
+                  <li>소비자 불만 또는 분쟁 처리에 관한 기록: 3년</li>
                 </ul>
               </div>
 
@@ -93,7 +95,8 @@ export default function PrivacyPage() {
                 <h2 className={headingClass}>4. 개인정보의 제3자 제공</h2>
                 <p className={bodyClass}>
                   운영자는 이용자의 개인정보를 원칙적으로 외부에 제공하지 않습니다. 단, 이용자의
-                  동의가 있거나 법령의 규정에 의한 경우에는 예외로 합니다.
+                  동의가 있거나 법령의 규정에 의한 경우에는 예외로 합니다. 상품 배송을 위해
+                  택배사에 받는 분 이름, 연락처, 주소를 제공합니다.
                 </p>
               </div>
 
@@ -105,6 +108,7 @@ export default function PrivacyPage() {
                 </p>
                 <ul className={`${listClass} list-disc pl-5`}>
                   <li>수탁 업체: Web3Forms (web3forms.com) — 이메일 전송 처리</li>
+                  <li>전자결제대행사(PG): 결제 승인 및 결제 정보 처리. 계약 후 해당 업체명을 게시합니다.</li>
                 </ul>
                 <p className={bodyClass}>
                   위탁 업체가 개인정보를 안전하게 처리하도록 필요한 사항을 규정하고 있으며,
@@ -145,7 +149,11 @@ export default function PrivacyPage() {
               <div className={sectionClass}>
                 <h2 className={headingClass}>8. 개인정보 보호책임자</h2>
                 <ul className={`${listClass}`}>
+                  <li>상호: 윤조아카이브</li>
                   <li>이름: 장윤정</li>
+                  <li>사업자등록번호: 533-34-01727</li>
+                  <li>통신판매업신고: 2026-대전서구-0527</li>
+                  <li>주소: 대전광역시 대덕구 덕암로125번안길 108 (34333)</li>
                   <li>
                     이메일:{" "}
                     <a
@@ -175,8 +183,9 @@ export default function PrivacyPage() {
               <div className={sectionClass}>
                 <h2 className={headingClass}>10. 쿠키(Cookie) 운용에 관한 사항</h2>
                 <p className={bodyClass}>
-                  운영자는 이용자에게 개별적인 맞춤 서비스를 제공하기 위해 이용 정보를 저장하고
-                  수시로 불러오는 &lsquo;쿠키(cookie)&rsquo;를 사용하지 않습니다.
+                  운영자는 광고 목적의 쿠키를 사용하지 않습니다. 장바구니와 주문 확인을 위해
+                  브라우저의 로컬 저장소와 세션 저장소를 사용하며, 이용자가 브라우저 데이터를
+                  삭제하면 해당 정보도 함께 삭제됩니다.
                 </p>
               </div>
 
@@ -206,14 +215,22 @@ export default function PrivacyPage() {
 
               <div className="border-t border-[color:var(--border)] pt-6">
                 <p className={bodyClass}>
-                  시행일: 2026년 4월 1일
+                  시행일: 2026년 12월 25일
                 </p>
-                <Link
-                  href="/contact"
-                  className="mt-4 inline-block text-[0.72rem] lowercase tracking-wide text-[color:var(--muted)] link-underline hover:text-foreground transition-colors"
-                >
-                  ← contact 로 돌아가기
-                </Link>
+                <div className="mt-4 flex flex-wrap gap-4">
+                  <Link
+                    href="/terms"
+                    className="text-[0.72rem] text-[color:var(--muted)] hover:text-foreground"
+                  >
+                    이용약관
+                  </Link>
+                  <Link
+                    href="/shipping"
+                    className="text-[0.72rem] text-[color:var(--muted)] hover:text-foreground"
+                  >
+                    배송·교환·환불 안내
+                  </Link>
+                </div>
               </div>
 
             </div>

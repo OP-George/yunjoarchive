@@ -48,7 +48,7 @@ export default function ContactPage() {
                   href="/privacy"
                   className="link-underline text-foreground"
                 >
-                  개인정보취급방침
+                  개인정보처리방침
                 </Link>
                 을 확인한 후 제출 버튼을 눌러주세요.
               </p>
