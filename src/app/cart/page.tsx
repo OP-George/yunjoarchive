@@ -30,7 +30,7 @@ export default function CartPage() {
               장바구니가 비어 있습니다.
             </p>
             <Link
-              href="/work"
+              href="/shop"
               className="mt-8 inline-block text-[0.78rem] tracking-[0.06em] text-foreground transition-opacity hover:opacity-55"
             >
               [ shop ]
@@ -42,7 +42,7 @@ export default function CartPage() {
               {items.map((item) => (
                 <li key={item.id} className="flex gap-4 py-5">
                   <Link
-                    href={`/work/${encodeURIComponent(item.detailSlug)}`}
+                    href={`/shop/${encodeURIComponent(item.detailSlug)}`}
                     className="relative h-20 w-20 shrink-0 overflow-hidden bg-neutral-50"
                   >
                     <Image
@@ -55,7 +55,7 @@ export default function CartPage() {
                   </Link>
                   <div className="min-w-0 flex-1">
                     <Link
-                      href={`/work/${encodeURIComponent(item.detailSlug)}`}
+                      href={`/shop/${encodeURIComponent(item.detailSlug)}`}
                       className="text-[0.85rem] text-foreground"
                     >
                       {item.title}

@@ -19,7 +19,7 @@ export const cardVariants = {
 export function WorkProductCard({ item }: { item: ShopItem }) {
   return (
     <motion.a
-      href={`/work/${encodeURIComponent(item.detailSlug)}`}
+      href={`/shop/${encodeURIComponent(item.detailSlug)}`}
       variants={cardVariants}
       initial="hidden"
       whileInView="show"

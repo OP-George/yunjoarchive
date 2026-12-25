@@ -107,10 +107,13 @@ export default function PrivacyPage() {
               <div className={sectionClass}>
                 <h2 className={headingClass}>5. 개인정보처리의 위탁</h2>
                 <p className={bodyClass}>
-                  운영자는 문의 전송 처리를 위해 아래와 같이 개인정보 처리 업무를 위탁하고 있습니다.
+                  운영자는 원활한 서비스 제공을 위해 아래와 같이 개인정보 처리 업무를 위탁하고 있습니다.
+                  국외 사업자에게 위탁·보관하는 내용은 제6조에서 따로 안내합니다.
                 </p>
                 <ul className={`${listClass} list-disc pl-5`}>
-                  <li>수탁 업체: Web3Forms (web3forms.com) — 이메일 전송 처리</li>
+                  <li>Web3Creative (Web3Forms, web3forms.com) — 문의 접수 내용의 이메일 전송 처리</li>
+                  <li>Vercel Inc. — 웹사이트 호스팅 및 서비스 운영</li>
+                  <li>Databricks, Inc. (Neon) — 회원 정보와 주문 정보의 보관 및 조회 처리</li>
                   <li>전자결제대행사(PG): 결제 승인 및 결제 정보 처리. 계약 후 해당 업체명을 게시합니다.</li>
                 </ul>
                 <p className={bodyClass}>
@@ -121,7 +124,73 @@ export default function PrivacyPage() {
 
               {/* 6 */}
               <div className={sectionClass}>
-                <h2 className={headingClass}>6. 이용자의 권리와 행사 방법</h2>
+                <h2 className={headingClass}>6. 개인정보의 국외 이전</h2>
+                <p className={bodyClass}>
+                  운영자는 회원 가입, 로그인, 주문 내역 확인, 상품 주문·배송, 문의 회신 등
+                  이용자와의 계약 체결 및 이행에 필요한 범위에서 개인정보를 국외로 처리위탁·보관합니다.
+                  법적 근거는 「개인정보 보호법」 제28조의8 제1항 제3호입니다.
+                  클라우드 서비스 이용으로 여러 국가에서 처리될 수 있어, 해당 국가를 함께 적습니다.
+                </p>
+
+                <div className="space-y-2 pt-2">
+                  <h3 className={headingClass}>가. Databricks, Inc. (Neon)</h3>
+                  <ul className={`${listClass} list-disc pl-5`}>
+                    <li>이전 유형: 처리위탁 및 보관</li>
+                    <li>이전 항목: 회원 이름, 이메일 주소, 암호화된 비밀번호, 주문·배송 정보(이름, 연락처, 이메일, 주소, 주문 상품, 결제 금액, 배송 메모)</li>
+                    <li>이전 국가: 싱가포르(데이터베이스 보관), 미국(운영사 소재지 및 기술 지원 과정에서의 접근)</li>
+                    <li>이전 시기 및 방법: 회원 가입, 로그인, 주문 접수 시점에 정보통신망을 통해 암호화하여 전송·보관</li>
+                    <li>이전받는 자: Databricks, Inc. (Neon) / One Sansome St., Suite 2900, San Francisco, CA 94104, USA / privacy@databricks.com</li>
+                    <li>이용 목적: 회원 인증, 주문 정보 보관 및 주문 내역 확인</li>
+                    <li>보유·이용 기간: 회원 탈퇴 또는 관련 법령에서 정한 주문 정보 보유 기간이 끝날 때까지. 위탁 계약 종료 시 파기</li>
+                  </ul>
+                </div>
+
+                <div className="space-y-2 pt-2">
+                  <h3 className={headingClass}>나. Vercel Inc.</h3>
+                  <ul className={`${listClass} list-disc pl-5`}>
+                    <li>이전 유형: 처리위탁</li>
+                    <li>이전 항목: 서비스 이용 과정에서 처리되는 회원 정보, 주문·배송 정보, 문의 정보, 접속 기록</li>
+                    <li>이전 국가: 미국(서버 운영), 및 Vercel의 글로벌 콘텐츠 전송 과정에서 경유하는 국가</li>
+                    <li>이전 시기 및 방법: 웹사이트 이용, 회원 가입, 로그인, 주문, 문의 시점에 정보통신망을 통해 암호화하여 전송</li>
+                    <li>이전받는 자: Vercel Inc. / 440 N Barranca Ave #4133, Covina, CA 91723, USA / privacy@vercel.com</li>
+                    <li>이용 목적: 웹사이트 호스팅, 서비스 운영, 장애 대응</li>
+                    <li>보유·이용 기간: 위탁 계약 종료 시까지. 서비스 운영에 필요한 기간 동안 보유</li>
+                  </ul>
+                </div>
+
+                <div className="space-y-2 pt-2">
+                  <h3 className={headingClass}>다. Web3Creative (Web3Forms)</h3>
+                  <ul className={`${listClass} list-disc pl-5`}>
+                    <li>이전 유형: 처리위탁</li>
+                    <li>이전 항목: 문의자 이름, 이메일 주소, 문의 내용, 전송 과정에서 생성되는 접속 기록</li>
+                    <li>이전 국가: 인도(운영사 소재지), 미국, 독일·핀란드 등 유럽연합, 및 콘텐츠 전송망이 운영되는 국가</li>
+                    <li>이전 시기 및 방법: 문의 양식 제출 시점에 정보통신망을 통해 암호화하여 전송</li>
+                    <li>이전받는 자: Web3Creative (Web3Forms) / Palakkad, Kerala, India / support@web3forms.com</li>
+                    <li>이용 목적: 문의 접수 내용의 전달 및 회신 처리</li>
+                    <li>보유·이용 기간: 문의 처리 완료 후 운영자 보유 기간에 따르며, 수탁 업체는 기본 보관 기간 또는 위탁 계약 종료 시 파기</li>
+                  </ul>
+                </div>
+
+                <p className={bodyClass}>
+                  이용자는 국외 이전을 거부할 수 있습니다. 거부는{" "}
+                  <a href={`mailto:${site.email}`} className="link-underline text-foreground">
+                    {site.email}
+                  </a>
+                  {" "}
+                  또는{" "}
+                  <a href={`tel:${site.business.phone}`} className="link-underline text-foreground">
+                    {site.business.phone}
+                  </a>
+                  {" "}
+                  로 요청하거나, 회원 탈퇴를 요청하는 방법으로 할 수 있습니다.
+                  다만 국외 이전은 회원 서비스와 웹사이트 주문·문의 처리에 필요하므로,
+                  거부하시면 회원 가입, 로그인, 주문 내역 확인, 웹사이트를 통한 주문 및 문의 접수가 제한됩니다.
+                </p>
+              </div>
+
+              {/* 7 */}
+              <div className={sectionClass}>
+                <h2 className={headingClass}>7. 이용자의 권리와 행사 방법</h2>
                 <p className={bodyClass}>
                   이용자는 언제든지 아래 권리를 행사할 수 있습니다.
                 </p>
@@ -136,9 +205,9 @@ export default function PrivacyPage() {
                 </p>
               </div>
 
-              {/* 7 */}
+              {/* 8 */}
               <div className={sectionClass}>
-                <h2 className={headingClass}>7. 개인정보의 파기</h2>
+                <h2 className={headingClass}>8. 개인정보의 파기</h2>
                 <p className={bodyClass}>
                   보유 기간이 경과하거나 처리 목적이 달성된 경우 지체 없이 파기합니다.
                 </p>
@@ -148,9 +217,9 @@ export default function PrivacyPage() {
                 </ul>
               </div>
 
-              {/* 8 */}
+              {/* 9 */}
               <div className={sectionClass}>
-                <h2 className={headingClass}>8. 개인정보 보호책임자</h2>
+                <h2 className={headingClass}>9. 개인정보 보호책임자</h2>
                 <ul className={`${listClass}`}>
                   <li>상호: {site.business.name}</li>
                   <li>이름: {site.business.representative}</li>
@@ -184,18 +253,18 @@ export default function PrivacyPage() {
                 </p>
               </div>
 
-              {/* 9 */}
+              {/* 10 */}
               <div className={sectionClass}>
-                <h2 className={headingClass}>9. 개인정보의 안전성 확보 조치</h2>
+                <h2 className={headingClass}>10. 개인정보의 안전성 확보 조치</h2>
                 <p className={bodyClass}>
                   운영자는 개인정보 보호를 위해 해킹 방지 및 백신 프로그램을 이용하고 있으며,
                   비밀번호 등을 통해 접근 권한을 제한적으로 관리하고 있습니다.
                 </p>
               </div>
 
-              {/* 10 */}
+              {/* 11 */}
               <div className={sectionClass}>
-                <h2 className={headingClass}>10. 쿠키(Cookie) 운용에 관한 사항</h2>
+                <h2 className={headingClass}>11. 쿠키(Cookie) 운용에 관한 사항</h2>
                 <p className={bodyClass}>
                   운영자는 광고 목적의 쿠키를 사용하지 않습니다. 로그인 유지를 위해 세션 쿠키를
                   사용하고, 장바구니와 주문 확인을 위해 브라우저의 로컬 저장소와 세션 저장소를
@@ -203,18 +272,18 @@ export default function PrivacyPage() {
                 </p>
               </div>
 
-              {/* 11 */}
+              {/* 12 */}
               <div className={sectionClass}>
-                <h2 className={headingClass}>11. 개인정보 처리방침의 변경</h2>
+                <h2 className={headingClass}>12. 개인정보 처리방침의 변경</h2>
                 <p className={bodyClass}>
                   본 방침은 법령·정책의 변경이나 내부 방침에 따라 개정될 수 있습니다.
                   변경 시 웹사이트를 통해 공지하며, 변경 효력은 공지일로부터 발생합니다.
                 </p>
               </div>
 
-              {/* 12 */}
+              {/* 13 */}
               <div className={sectionClass}>
-                <h2 className={headingClass}>12. 권익 침해 구제 방법</h2>
+                <h2 className={headingClass}>13. 권익 침해 구제 방법</h2>
                 <p className={bodyClass}>
                   개인정보 침해로 인한 구제를 받기 위하여 아래 기관에 분쟁 해결이나 상담 등을
                   신청할 수 있습니다.

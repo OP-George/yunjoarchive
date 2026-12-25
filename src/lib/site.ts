@@ -50,8 +50,7 @@ export const site = {
   heroImageAlt: "Warm breakfast table with coffee and natural light",
   nav: [
     { label: "about",   href: "/about" },
-    { label: "shop",    href: "/work" },
-    { label: "news",    href: "/news" },
+    { label: "shop",    href: "/shop" },
     { label: "contact", href: "/contact" },
   ] satisfies NavItem[],
   news: [

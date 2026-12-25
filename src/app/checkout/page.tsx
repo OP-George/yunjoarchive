@@ -90,7 +90,7 @@ export default function CheckoutPage() {
             <p className="text-[0.8rem] text-[color:var(--muted)]">
               주문할 상품이 없습니다.
             </p>
-            <Link href="/work" className="mt-8 inline-block text-[0.78rem]">
+            <Link href="/shop" className="mt-8 inline-block text-[0.78rem]">
               [ shop ]
             </Link>
           </div>

@@ -17,7 +17,7 @@ export function WorkLayoutHeader({ products: _products }: WorkLayoutHeaderProps)
   const searchParams = useSearchParams();
   const router = useRouter();
 
-  if (pathname !== "/work") return null;
+  if (pathname !== "/shop") return null;
 
   const catParam = searchParams.get("category") ?? "All";
   const active: FilterValue = VALID.includes(catParam as FilterValue)
@@ -25,7 +25,7 @@ export function WorkLayoutHeader({ products: _products }: WorkLayoutHeaderProps)
     : "All";
 
   const handleChange = (v: FilterValue) => {
-    router.push(v === "All" ? "/work" : `/work?category=${v}`);
+    router.push(v === "All" ? "/shop" : `/shop?category=${v}`);
   };
 
   return (
@@ -37,7 +37,7 @@ export function WorkLayoutHeader({ products: _products }: WorkLayoutHeaderProps)
               yunjoarchive
             </p>
             <h1 className="text-[2rem] font-semibold tracking-[-0.03em] text-foreground sm:text-[2.6rem]">
-              <TypedTitle text="work" />
+              <TypedTitle text="shop" />
             </h1>
           </div>
         </div>

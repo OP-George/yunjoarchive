@@ -66,7 +66,7 @@ export function HomeShop({ items }: { items: ShopItem[] }) {
           {visible.map((item) => (
             <Link
               key={item.id}
-              href={`/work/${encodeURIComponent(item.detailSlug)}`}
+              href={`/shop/${encodeURIComponent(item.detailSlug)}`}
               className="group block"
             >
               <div className="relative aspect-square overflow-hidden bg-neutral-50">

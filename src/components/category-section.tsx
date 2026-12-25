@@ -75,7 +75,7 @@ export function CategorySection({ category, items }: CategorySectionProps) {
             {displayItems.map((item, idx) => (
               <motion.a
                 key={item.id}
-                href={`/work/${encodeURIComponent(item.detailSlug)}`}
+                href={`/shop/${encodeURIComponent(item.detailSlug)}`}
                 variants={imageItem}
                 className={[
                   "group relative block aspect-square overflow-hidden bg-neutral-50",
@@ -96,7 +96,7 @@ export function CategorySection({ category, items }: CategorySectionProps) {
           {/* view more */}
           <motion.div variants={fadeUp} className="flex justify-end pt-1">
             <Link
-              href={`/work?category=${category}`}
+              href={`/shop?category=${category}`}
               className="link-underline text-[0.75rem] lowercase text-foreground"
             >
               view more

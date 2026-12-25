@@ -106,7 +106,7 @@ export default function ShippingPage() {
 
             <div className="border-t border-[color:var(--border)] pt-6">
               <Link
-                href="/work"
+                href="/shop"
                 className="text-[0.72rem] lowercase tracking-wide text-[color:var(--muted)] hover:text-foreground"
               >
                 ← shop

@@ -24,11 +24,8 @@ export function SiteFooter() {
           <Link href="/about" className="lowercase transition-colors hover:text-foreground">
             about
           </Link>
-          <Link href="/work" className="lowercase transition-colors hover:text-foreground">
+          <Link href="/shop" className="lowercase transition-colors hover:text-foreground">
             shop
-          </Link>
-          <Link href="/news" className="lowercase transition-colors hover:text-foreground">
-            news
           </Link>
           <Link href="/contact" className="lowercase transition-colors hover:text-foreground">
             contact

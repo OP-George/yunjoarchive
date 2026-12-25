@@ -53,7 +53,7 @@ export function HomeEditorial() {
           whileInView="show"
           viewport={{ once: true, margin: "0px 0px -8% 0px" }}
         >
-          <Link href="/work" className="relative block aspect-square overflow-hidden bg-neutral-100">
+          <Link href="/shop" className="relative block aspect-square overflow-hidden bg-neutral-100">
             <Image
               src={`/products/images/${encodeURIComponent("연잎")}.jpg`}
               alt="lotus leaf"
@@ -76,7 +76,7 @@ export function HomeEditorial() {
           viewport={{ once: true, margin: "0px 0px -8% 0px" }}
         >
           <Link
-            href="/work?category=Object"
+            href="/shop?category=Object"
             className="relative block aspect-[4/3] overflow-hidden bg-neutral-100"
           >
             <Image
@@ -102,7 +102,7 @@ export function HomeEditorial() {
           viewport={{ once: true, margin: "0px 0px -8% 0px" }}
         >
           <Link
-            href="/work?category=Object"
+            href="/shop?category=Object"
             className="relative block aspect-square overflow-hidden bg-neutral-100"
           >
             <Image

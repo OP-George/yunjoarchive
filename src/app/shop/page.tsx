@@ -5,12 +5,12 @@ import { getProducts } from "@/lib/products";
 import { type FilterValue } from "@/components/work-category-filter";
 
 export const metadata: Metadata = {
-  title: "work",
+  title: "shop",
 };
 
 const VALID_CATEGORIES: FilterValue[] = ["All", "Object", "Tableware", "Pot"];
 
-export default async function WorkPage({
+export default async function ShopPage({
   searchParams,
 }: {
   searchParams: Promise<{ category?: string }>;
