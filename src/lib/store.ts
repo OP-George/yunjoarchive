@@ -3,7 +3,12 @@ import fs from "fs";
 import path from "path";
 import postgres from "postgres";
 import { type OrderRecord, type OrderStatus } from "@/lib/order";
-import { encodeProductImage, toCategory, type ShopItem } from "@/lib/products";
+import {
+  encodeProductImage,
+  getProducts,
+  toCategory,
+  type ShopItem,
+} from "@/lib/products";
 
 export type UserRecord = {
   id: string;
@@ -13,11 +18,25 @@ export type UserRecord = {
   createdAt: string;
 };
 
+export type ProductImageRecord = {
+  id: string;
+  productId: number;
+  mime: string;
+  createdAt: string;
+};
+
+type StoredImage = ProductImageRecord & {
+  bytesBase64?: string;
+};
+
 type StoreShape = {
   users: UserRecord[];
   orders: OrderRecord[];
   products: ShopItem[];
+  images: StoredImage[];
 };
+
+const UPLOAD_DIR = path.join(process.cwd(), "data", "uploads");
 
 const STORE_PATH = path.join(process.cwd(), "data", "store.json");
 
@@ -73,10 +92,29 @@ async function ensureSchema() {
           category TEXT NOT NULL,
           title TEXT NOT NULL,
           image_name TEXT NOT NULL,
+          listing_image_name TEXT,
           detail_slug TEXT UNIQUE NOT NULL,
           description TEXT,
           price INTEGER,
-          sold_out BOOLEAN NOT NULL
+          sold_out BOOLEAN NOT NULL,
+          hidden BOOLEAN NOT NULL DEFAULT FALSE
+        )
+      `;
+      await sql`
+        ALTER TABLE products
+        ADD COLUMN IF NOT EXISTS hidden BOOLEAN NOT NULL DEFAULT FALSE
+      `;
+      await sql`
+        ALTER TABLE products
+        ADD COLUMN IF NOT EXISTS listing_image_name TEXT
+      `;
+      await sql`
+        CREATE TABLE IF NOT EXISTS product_images (
+          id TEXT PRIMARY KEY,
+          product_id INTEGER NOT NULL,
+          mime TEXT NOT NULL,
+          bytes BYTEA NOT NULL,
+          created_at TIMESTAMPTZ NOT NULL
         )
       `;
     })().catch((error) => {
@@ -105,7 +143,34 @@ async function postgresReady() {
 }
 
 function emptyStore(): StoreShape {
-  return { users: [], orders: [], products: [] };
+  return { users: [], orders: [], products: [], images: [] };
+}
+
+function listingImageNameFor(product: Pick<ShopItem, "id" | "imageName" | "listingImageName">) {
+  if (product.listingImageName) return product.listingImageName;
+  if (
+    product.imageName &&
+    !product.imageName.startsWith("detail/") &&
+    !product.imageName.startsWith("media:")
+  ) {
+    return product.imageName;
+  }
+  return (
+    getProducts().find((item) => item.id === product.id)?.listingImageName ||
+    product.imageName
+  );
+}
+
+function normalizeStoredProduct(product: ShopItem): ShopItem {
+  const listingImageName = listingImageNameFor(product);
+  return {
+    ...product,
+    listingImageName,
+    imageSrc: encodeProductImage(product.imageName),
+    hidden: Boolean(product.hidden),
+    soldOut: Boolean(product.soldOut),
+    featured: Boolean(product.featured),
+  };
 }
 
 function readFileStore(): StoreShape {
@@ -115,7 +180,10 @@ function readFileStore(): StoreShape {
     return {
       users: Array.isArray(parsed.users) ? parsed.users : [],
       orders: Array.isArray(parsed.orders) ? parsed.orders : [],
-      products: Array.isArray(parsed.products) ? parsed.products : [],
+      products: Array.isArray(parsed.products)
+        ? parsed.products.map(normalizeStoredProduct)
+        : [],
+      images: Array.isArray(parsed.images) ? parsed.images : [],
     };
   } catch {
     return emptyStore();
@@ -142,22 +210,30 @@ function mapProduct(row: {
   category: string;
   title: string;
   image_name: string;
+  listing_image_name?: string | null;
   detail_slug: string;
   description: string | null;
   price: number | null;
   sold_out: boolean;
+  hidden?: boolean;
 }): ShopItem {
   return {
     id: row.id,
     title: row.title,
     category: toCategory(row.category),
     imageName: row.image_name,
+    listingImageName: listingImageNameFor({
+      id: row.id,
+      imageName: row.image_name,
+      listingImageName: row.listing_image_name ?? "",
+    }),
     imageSrc: encodeProductImage(row.image_name),
     detailSlug: row.detail_slug,
     description: row.description?.trim() || undefined,
     price: row.price ?? undefined,
     soldOut: row.sold_out,
     featured: row.featured,
+    hidden: Boolean(row.hidden),
   };
 }
 
@@ -382,12 +458,14 @@ export async function listStoredProducts() {
         category: string;
         title: string;
         image_name: string;
+        listing_image_name: string | null;
         detail_slug: string;
         description: string | null;
         price: number | null;
         sold_out: boolean;
+        hidden: boolean;
       }[]
-    >`SELECT id, featured, category, title, image_name, detail_slug, description, price, sold_out FROM products ORDER BY id ASC`;
+    >`SELECT id, featured, category, title, image_name, listing_image_name, detail_slug, description, price, sold_out, hidden FROM products ORDER BY id ASC`;
     return rows.map(mapProduct);
   }
 
@@ -402,17 +480,19 @@ export async function replaceStoredProducts(products: ShopItem[]) {
       for (const product of products) {
         await tx`
           INSERT INTO products (
-            id, featured, category, title, image_name, detail_slug, description, price, sold_out
+            id, featured, category, title, image_name, listing_image_name, detail_slug, description, price, sold_out, hidden
           ) VALUES (
             ${product.id},
             ${product.featured},
             ${product.category},
             ${product.title},
             ${product.imageName},
+            ${product.listingImageName},
             ${product.detailSlug},
             ${product.description ?? null},
             ${product.price ?? null},
-            ${product.soldOut}
+            ${product.soldOut},
+            ${product.hidden}
           )
         `;
       }
@@ -433,27 +513,31 @@ export async function saveStoredProduct(product: ShopItem) {
     const sql = getSql();
     await sql`
       INSERT INTO products (
-        id, featured, category, title, image_name, detail_slug, description, price, sold_out
+        id, featured, category, title, image_name, listing_image_name, detail_slug, description, price, sold_out, hidden
       ) VALUES (
         ${product.id},
         ${product.featured},
         ${product.category},
         ${product.title},
         ${product.imageName},
+        ${product.listingImageName},
         ${product.detailSlug},
         ${product.description ?? null},
         ${product.price ?? null},
-        ${product.soldOut}
+        ${product.soldOut},
+        ${product.hidden}
       )
       ON CONFLICT (id) DO UPDATE SET
         featured = EXCLUDED.featured,
         category = EXCLUDED.category,
         title = EXCLUDED.title,
         image_name = EXCLUDED.image_name,
+        listing_image_name = EXCLUDED.listing_image_name,
         detail_slug = EXCLUDED.detail_slug,
         description = EXCLUDED.description,
         price = EXCLUDED.price,
-        sold_out = EXCLUDED.sold_out
+        sold_out = EXCLUDED.sold_out,
+        hidden = EXCLUDED.hidden
     `;
     return product;
   }
@@ -465,6 +549,105 @@ export async function saveStoredProduct(product: ShopItem) {
     else store.products.push(product);
     writeFileStore(store);
     return product;
+  });
+}
+
+export async function listProductImages(productId: number) {
+  if (await postgresReady()) {
+    const sql = getSql();
+    const rows = await sql<
+      { id: string; product_id: number; mime: string; created_at: Date }[]
+    >`SELECT id, product_id, mime, created_at FROM product_images WHERE product_id = ${productId} ORDER BY created_at ASC`;
+    return rows.map((row) => ({
+      id: row.id,
+      productId: row.product_id,
+      mime: row.mime,
+      createdAt: row.created_at.toISOString(),
+    }));
+  }
+
+  return readFileStore()
+    .images.filter((image) => image.productId === productId)
+    .map(({ id, productId: storedProductId, mime, createdAt }) => ({
+      id,
+      productId: storedProductId,
+      mime,
+      createdAt,
+    }));
+}
+
+export async function getProductImage(id: string) {
+  if (await postgresReady()) {
+    const sql = getSql();
+    const rows = await sql<{ mime: string; bytes: Buffer }[]>`
+      SELECT mime, bytes FROM product_images WHERE id = ${id} LIMIT 1
+    `;
+    const row = rows[0];
+    if (!row) return null;
+    return { mime: row.mime, bytes: Buffer.from(row.bytes) };
+  }
+
+  const image = readFileStore().images.find((entry) => entry.id === id);
+  if (!image) return null;
+  const filePath = path.join(UPLOAD_DIR, image.id);
+  if (fs.existsSync(filePath)) {
+    return { mime: image.mime, bytes: fs.readFileSync(filePath) };
+  }
+  if (image.bytesBase64) {
+    return { mime: image.mime, bytes: Buffer.from(image.bytesBase64, "base64") };
+  }
+  return null;
+}
+
+export async function saveProductImage(input: {
+  productId: number;
+  mime: string;
+  bytes: Buffer;
+}) {
+  const image: ProductImageRecord = {
+    id: createId("img"),
+    productId: input.productId,
+    mime: input.mime,
+    createdAt: new Date().toISOString(),
+  };
+
+  if (await postgresReady()) {
+    const sql = getSql();
+    await sql`
+      INSERT INTO product_images (id, product_id, mime, bytes, created_at)
+      VALUES (${image.id}, ${image.productId}, ${image.mime}, ${input.bytes}, ${image.createdAt})
+    `;
+    return image;
+  }
+
+  return withFileLock(() => {
+    fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+    fs.writeFileSync(path.join(UPLOAD_DIR, image.id), input.bytes);
+    const store = readFileStore();
+    store.images.push(image);
+    writeFileStore(store);
+    return image;
+  });
+}
+
+export async function deleteProductImage(id: string) {
+  if (await postgresReady()) {
+    const sql = getSql();
+    const rows = await sql<{ id: string }[]>`
+      DELETE FROM product_images WHERE id = ${id} RETURNING id
+    `;
+    return Boolean(rows[0]);
+  }
+
+  return withFileLock(() => {
+    const store = readFileStore();
+    const index = store.images.findIndex((image) => image.id === id);
+    if (index < 0) return false;
+    store.images.splice(index, 1);
+    writeFileStore(store);
+    const filePath = path.join(UPLOAD_DIR, id);
+    if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
+    return true;
   });
 }
 

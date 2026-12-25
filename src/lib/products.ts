@@ -9,6 +9,7 @@ export type ShopItem = {
   title: string;
   category: ShopCategory;
   imageName: string;
+  listingImageName: string;
   imageSrc: string;   // URL-encoded path for next/image
   detailSlug: string; // CSV F열: detail 폴더 이름
   description?: string;
@@ -16,6 +17,8 @@ export type ShopItem = {
   soldOut: boolean;
   /** true = 메인 페이지 대표 노출 대상 (CSV A열 O) */
   featured: boolean;
+  /** true = 홈, 샵, 상품 페이지에서 완전히 숨김 */
+  hidden: boolean;
 };
 
 export const VALID_CATEGORIES: ShopCategory[] = ["Object", "Tableware", "Pot"];
@@ -27,18 +30,20 @@ export function toCategory(raw: string): ShopCategory {
 }
 
 export function encodeProductImage(filename: string) {
+  if (!filename) return "";
+  if (filename.startsWith("media:")) {
+    return `/media/${encodeURIComponent(filename.slice(6))}`;
+  }
+
   const encodedFilename = filename
     .split("/")
-    .map((segment) =>
-      segment
-        .split(".")
-        .map((part, idx, arr) =>
-          idx === arr.length - 1
-            ? part.toLowerCase()
-            : encodeURIComponent(part)
-        )
-        .join(".")
-    )
+    .map((segment) => {
+      const lastDot = segment.lastIndexOf(".");
+      if (lastDot <= 0) return encodeURIComponent(segment);
+      const name = segment.slice(0, lastDot);
+      const ext = segment.slice(lastDot + 1).toLowerCase();
+      return `${encodeURIComponent(name)}.${ext}`;
+    })
     .join("/");
 
   return `/products/images/${encodedFilename}`;
@@ -86,16 +91,23 @@ export function getProducts(): ShopItem[] {
       title: titleRaw.trim(),
       category: toCategory(categoryRaw),
       imageName: filename,
+      listingImageName: filename,
       imageSrc: encodeProductImage(filename),
       detailSlug: detailRaw.trim(),
       description: descriptionRaw.trim() || undefined,
       price: Number.isFinite(price) && priceRaw.trim() ? price : undefined,
       soldOut: soldOutRaw.trim().toUpperCase() === "O",
       featured: displayRaw.trim() === "O",
+      hidden: false,
     });
+
   }
 
   return items;
+}
+
+export function isListedProduct(item: ShopItem) {
+  return !item.hidden && item.price != null;
 }
 
 /** detail 폴더 내 이미지 목록을 숫자 순서로 반환 */

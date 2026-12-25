@@ -5,8 +5,7 @@ import { Container } from "@/components/container";
 import { FadeImage } from "@/components/fade-image";
 import { ProductGallery } from "@/components/product-gallery";
 import { ProductPurchase } from "@/components/product-purchase";
-import { getCatalog } from "@/lib/catalog";
-import { getDetailImages } from "@/lib/products";
+import { getCatalog, getProductGallery } from "@/lib/catalog";
 import { formatPrice } from "@/lib/price";
 import {
   CERAMIC_CARE_NOTES,
@@ -24,8 +23,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const decoded = decodeURIComponent(slug);
   const product = (await getCatalog()).find((p) => p.detailSlug === decoded);
+  if (!product || product.hidden) {
+    return { title: decoded };
+  }
   return {
-    title: product?.title ?? decoded,
+    title: product.title,
   };
 }
 
@@ -35,10 +37,11 @@ export default async function ProductDetailPage({ params }: Props) {
 
   const products = await getCatalog();
   const product = products.find((p) => p.detailSlug === decoded);
-  if (!product) notFound();
+  if (!product || product.hidden) notFound();
 
-  const detailImages = getDetailImages(decoded);
-  const mainImage = detailImages[0] ?? product.imageSrc;
+  const gallery = await getProductGallery(product);
+  const mainImage = gallery.main;
+  const detailImages = gallery.images;
   const description = getProductDescription(product);
   const ceramic = isCeramicProduct(product);
   const { shipping } = site;

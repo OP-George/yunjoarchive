@@ -6,14 +6,25 @@ import {
   setAdminCookie,
   verifyAdminLogin,
 } from "@/lib/admin-auth";
-import { getCatalog, saveCatalogProduct, type ProductInput } from "@/lib/catalog";
+import {
+  getCatalog,
+  getCatalogProduct,
+  listProductPhotos,
+  saveCatalogProduct,
+  type ProductInput,
+} from "@/lib/catalog";
 import { type OrderStatus } from "@/lib/order";
 import {
+  deleteProductImage,
   findOrderById,
   listAllOrders,
   listUsers,
+  saveProductImage,
   updateOrderStatus,
 } from "@/lib/store";
+
+const IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
+const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
 
 const STATUSES: OrderStatus[] = ["pending_payment", "paid", "cancelled"];
 
@@ -108,6 +119,18 @@ export async function GET(_request: Request, { params }: RouteContext) {
     return NextResponse.json({ products });
   }
 
+  if (resource === "products" && id && slug[2] === "images") {
+    const productId = Number(id);
+    const product = Number.isInteger(productId)
+      ? await getCatalogProduct(productId)
+      : null;
+    if (!product) {
+      return NextResponse.json({ error: "상품을 찾을 수 없습니다." }, { status: 404 });
+    }
+    const images = await listProductPhotos(product);
+    return NextResponse.json({ images });
+  }
+
   if (resource === "orders" && !id) {
     const orders = await listAllOrders();
     return NextResponse.json({ orders });
@@ -187,6 +210,66 @@ export async function POST(request: Request, { params }: RouteContext) {
     }
   }
 
+  if (resource === "products" && id && slug[2] === "images") {
+    try {
+      const productId = Number(id);
+      const product = Number.isInteger(productId)
+        ? await getCatalogProduct(productId)
+        : null;
+      if (!product) {
+        return NextResponse.json({ error: "상품을 찾을 수 없습니다." }, { status: 404 });
+      }
+
+      const form = await request.formData();
+      const file = form.get("file");
+      if (!(file instanceof File)) {
+        return NextResponse.json({ error: "사진 파일을 선택해 주세요." }, { status: 400 });
+      }
+      if (!IMAGE_TYPES.has(file.type)) {
+        return NextResponse.json(
+          { error: "jpg, png, webp 사진만 등록할 수 있습니다." },
+          { status: 400 }
+        );
+      }
+      if (file.size > MAX_IMAGE_BYTES) {
+        return NextResponse.json(
+          { error: "사진 용량은 4MB 이하로 올려 주세요." },
+          { status: 400 }
+        );
+      }
+
+      const bytes = Buffer.from(await file.arrayBuffer());
+      const image = await saveProductImage({
+        productId: product.id,
+        mime: file.type,
+        bytes,
+      });
+
+      let nextProduct = product;
+      if (!product.imageName) {
+        nextProduct = await saveCatalogProduct({
+          ...product,
+          imageName: `media:${image.id}`,
+        });
+      }
+
+      return NextResponse.json({
+        image: {
+          id: image.id,
+          src: `/media/${image.id}`,
+          imageName: `media:${image.id}`,
+          kind: "upload",
+        },
+        product: nextProduct,
+      });
+    } catch {
+      return NextResponse.json(
+        { error: "사진을 등록하지 못했습니다." },
+        { status: 500 }
+      );
+    }
+  }
+
   return notFound();
 }
 
@@ -223,6 +306,24 @@ export async function PATCH(request: Request, { params }: RouteContext) {
       return NextResponse.json({ error: "주문을 찾을 수 없습니다." }, { status: 404 });
     }
     return NextResponse.json({ order });
+  }
+
+  return notFound();
+}
+
+export async function DELETE(_request: Request, { params }: RouteContext) {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
+  const { slug } = await params;
+  const [resource, id] = slug;
+
+  if (resource === "images" && id) {
+    const deleted = await deleteProductImage(id);
+    if (!deleted) {
+      return NextResponse.json({ error: "사진을 찾을 수 없습니다." }, { status: 404 });
+    }
+    return NextResponse.json({ ok: true });
   }
 
   return notFound();

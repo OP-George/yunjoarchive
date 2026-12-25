@@ -73,7 +73,7 @@ export async function POST(request: Request, { params }: RouteContext) {
 
     for (const item of items) {
       const product = catalog.find((entry) => entry.id === item.id);
-      if (!product || product.price == null || product.soldOut) {
+      if (!product || product.hidden || product.price == null || product.soldOut) {
         return NextResponse.json(
           { error: "주문할 수 없는 상품이 있습니다." },
           { status: 400 }
