@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import detailImageManifest from "@/lib/detail-image-manifest.json";
 
 export type ShopCategory = "Object" | "Tableware" | "Pot";
 
@@ -99,33 +100,9 @@ export function getProducts(): ShopItem[] {
 
 /** detail 폴더 내 이미지 목록을 숫자 순서로 반환 */
 export function getDetailImages(slug: string): string[] {
-  const dirPath = path.join(
-    process.cwd(),
-    "public",
-    "products",
-    "images",
-    "detail",
-    slug
+  const files = (detailImageManifest as Record<string, string[]>)[slug] ?? [];
+  return files.map(
+    (file) =>
+      `/products/images/detail/${encodeURIComponent(slug)}/${encodeURIComponent(file)}`
   );
-
-  if (!fs.existsSync(dirPath)) return [];
-
-  try {
-    const files = fs
-      .readdirSync(dirPath)
-      .filter((f) => /\.(jpg|jpeg|png|webp)$/i.test(f))
-      .sort((a, b) => {
-        const numA = parseInt(a, 10);
-        const numB = parseInt(b, 10);
-        if (!isNaN(numA) && !isNaN(numB)) return numA - numB;
-        return a.localeCompare(b);
-      });
-
-    return files.map(
-      (f) =>
-        `/products/images/detail/${encodeURIComponent(slug)}/${encodeURIComponent(f)}`
-    );
-  } catch {
-    return [];
-  }
 }

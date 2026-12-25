@@ -4,7 +4,14 @@ import { type CheckoutInfo, type OrderRecord } from "@/lib/order";
 import { getCatalog } from "@/lib/catalog";
 import { getCurrentUser } from "@/lib/session";
 import { site } from "@/lib/site";
-import { createOrder, createOrderId, listOrdersByUser } from "@/lib/store";
+import {
+  createOrder,
+  createOrderId,
+  findOrderById,
+  listOrdersByUser,
+} from "@/lib/store";
+
+type RouteContext = { params: Promise<{ id?: string[] }> };
 
 function isCheckoutInfo(value: CheckoutInfo | undefined): value is CheckoutInfo {
   if (!value) return false;
@@ -18,16 +25,36 @@ function isCheckoutInfo(value: CheckoutInfo | undefined): value is CheckoutInfo 
   );
 }
 
-export async function GET() {
+export async function GET(_request: Request, { params }: RouteContext) {
   const user = await getCurrentUser();
   if (!user) {
     return NextResponse.json({ error: "로그인이 필요합니다." }, { status: 401 });
   }
-  const orders = await listOrdersByUser(user.id);
-  return NextResponse.json({ orders });
+
+  const { id } = await params;
+  if (!id || id.length === 0) {
+    const orders = await listOrdersByUser(user.id);
+    return NextResponse.json({ orders });
+  }
+
+  if (id.length !== 1) {
+    return NextResponse.json({ error: "주문을 찾을 수 없습니다." }, { status: 404 });
+  }
+
+  const order = await findOrderById(id[0]);
+  if (!order || order.userId !== user.id) {
+    return NextResponse.json({ error: "주문을 찾을 수 없습니다." }, { status: 404 });
+  }
+
+  return NextResponse.json({ order });
 }
 
-export async function POST(request: Request) {
+export async function POST(request: Request, { params }: RouteContext) {
+  const { id } = await params;
+  if (id && id.length > 0) {
+    return NextResponse.json({ error: "요청한 주소를 찾을 수 없습니다." }, { status: 404 });
+  }
+
   try {
     const body = (await request.json()) as {
       items?: CartItem[];

@@ -93,7 +93,12 @@ async function postgresReady() {
     await ensureSchema();
     return true;
   } catch (error) {
-    if (process.env.NODE_ENV === "production") throw error;
+    if (
+      process.env.NODE_ENV === "production" &&
+      process.env.NEXT_PHASE !== "phase-production-build"
+    ) {
+      throw error;
+    }
     postgresUnavailable = true;
     return false;
   }

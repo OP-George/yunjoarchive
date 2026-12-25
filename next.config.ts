@@ -1,6 +1,17 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  outputFileTracingExcludes: {
+    "*": [
+      "./public/products/images/**/*.jpg",
+      "./public/products/images/**/*.jpeg",
+      "./public/products/images/**/*.png",
+      "./public/products/images/**/*.webp",
+      "./public/*.jpg",
+      "./public/*.png",
+      "./public/*.webp",
+    ],
+  },
   images: {
     remotePatterns: [
       {
