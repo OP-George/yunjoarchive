@@ -2,10 +2,10 @@ import { Suspense } from "react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { WorkLayoutHeader } from "@/components/work-layout-header";
-import { getProducts } from "@/lib/products";
+import { getCatalog } from "@/lib/catalog";
 
-export default function ShopLayout({ children }: { children: React.ReactNode }) {
-  const products = getProducts().filter((item) => item.price != null);
+export default async function ShopLayout({ children }: { children: React.ReactNode }) {
+  const products = (await getCatalog()).filter((item) => item.price != null);
 
   return (
     <div className="min-h-full">

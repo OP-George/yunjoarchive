@@ -23,15 +23,16 @@ const cormorant = Cormorant_Garamond({
 });
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://yunjoarchive.com";
+const SITE_INFO = "handcraft shop";
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: "yunjoarchive",
-    template: "%s · yunjoarchive",
+    default: SITE_INFO,
+    template: `%s · ${SITE_INFO}`,
   },
-  description: "윤조아카이브 - 핸드메이드 도자기 숍",
-  keywords: ["수공예", "핸드메이드", "핸드메이드 도자기", "수제 도자기", "도자기", "세라믹", "윤조아카이브"],
+  description: SITE_INFO,
+  keywords: ["수공예", "핸드메이드", "핸드메이드 도자기", "수제 도자기", "도자기", "세라믹", "윤조아카이브", "handcraft shop"],
   icons: {
     icon: [{ url: "/icon.png", type: "image/png" }],
     shortcut: "/icon.png",
@@ -43,22 +44,22 @@ export const metadata: Metadata = {
     type: "website",
     locale: "ko_KR",
     url: BASE_URL,
-    siteName: "yunjoarchive",
-    title: "yunjoarchive",
-    description: "윤조아카이브 - 핸드메이드 도자기 숍",
+    siteName: SITE_INFO,
+    title: SITE_INFO,
+    description: SITE_INFO,
     images: [
       {
         url: "/hero.jpg",
         width: 1200,
         height: 630,
-        alt: "yunjoarchive - 핸드메이드 도자기 숍",
+        alt: SITE_INFO,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "yunjoarchive",
-    description: "윤조아카이브 - 핸드메이드 도자기 숍",
+    title: SITE_INFO,
+    description: SITE_INFO,
     images: ["/hero.jpg"],
   },
 };
@@ -82,10 +83,10 @@ const jsonLd = [
     "@type": "LocalBusiness",
     name: "yunjoarchive",
     alternateName: "윤조아카이브",
-    description: "윤조아카이브 - 핸드메이드 도자기 숍",
+    description: "handcraft shop",
     url: BASE_URL,
     email: "yunjoarchive@naver.com",
-    telephone: "010-9619-0413",
+    telephone: "010-2915-4916",
     image: `${BASE_URL}/hero.jpg`,
     address: {
       "@type": "PostalAddress",

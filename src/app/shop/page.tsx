@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/container";
 import { WorkGrid } from "@/components/work-grid";
-import { getProducts } from "@/lib/products";
+import { getCatalog } from "@/lib/catalog";
 import { type FilterValue } from "@/components/work-category-filter";
 
 export const metadata: Metadata = {
@@ -21,7 +21,7 @@ export default async function ShopPage({
     ? (raw as FilterValue)
     : "All";
 
-  const allItems = getProducts().filter((item) => item.price != null);
+  const allItems = (await getCatalog()).filter((item) => item.price != null);
   const items =
     activeCategory === "All"
       ? allItems

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { type CartItem } from "@/lib/cart";
 import { type CheckoutInfo, type OrderRecord } from "@/lib/order";
-import { getProducts } from "@/lib/products";
+import { getCatalog } from "@/lib/catalog";
 import { getCurrentUser } from "@/lib/session";
 import { site } from "@/lib/site";
 import { createOrder, createOrderId, listOrdersByUser } from "@/lib/store";
@@ -41,7 +41,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const catalog = getProducts();
+    const catalog = await getCatalog();
     const normalized: CartItem[] = [];
 
     for (const item of items) {

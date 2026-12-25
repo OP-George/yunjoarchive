@@ -5,9 +5,15 @@ import { Container } from "@/components/container";
 import { FadeImage } from "@/components/fade-image";
 import { ProductGallery } from "@/components/product-gallery";
 import { ProductPurchase } from "@/components/product-purchase";
-import { getProducts, getDetailImages } from "@/lib/products";
+import { getCatalog } from "@/lib/catalog";
+import { getDetailImages } from "@/lib/products";
 import { formatPrice } from "@/lib/price";
-import { getProductDescription } from "@/lib/product-copy";
+import {
+  CERAMIC_CARE_NOTES,
+  CERAMIC_CARE_TITLE,
+  getProductDescription,
+  isCeramicProduct,
+} from "@/lib/product-copy";
 import { site } from "@/lib/site";
 
 interface Props {
@@ -17,7 +23,7 @@ interface Props {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const decoded = decodeURIComponent(slug);
-  const product = getProducts().find((p) => p.detailSlug === decoded);
+  const product = (await getCatalog()).find((p) => p.detailSlug === decoded);
   return {
     title: product?.title ?? decoded,
   };
@@ -27,13 +33,14 @@ export default async function ProductDetailPage({ params }: Props) {
   const { slug } = await params;
   const decoded = decodeURIComponent(slug);
 
-  const products = getProducts();
+  const products = await getCatalog();
   const product = products.find((p) => p.detailSlug === decoded);
   if (!product) notFound();
 
   const detailImages = getDetailImages(decoded);
   const mainImage = detailImages[0] ?? product.imageSrc;
   const description = getProductDescription(product);
+  const ceramic = isCeramicProduct(product);
   const { shipping } = site;
 
   return (
@@ -72,8 +79,12 @@ export default async function ProductDetailPage({ params }: Props) {
           </p>
           <p className="mt-4 text-[0.72rem] leading-[1.9] text-[color:var(--faint)]">
             * 제작 공정상 크기, 형태, 색감의 차이가 있을 수 있습니다.
-            <br />
-            아래의 구매 전 유의사항을 확인하고 주문해 주세요.
+            {ceramic ? (
+              <>
+                <br />
+                아래의 구매 전 유의사항을 확인하고 주문해 주세요.
+              </>
+            ) : null}
           </p>
         </div>
 
@@ -95,11 +106,14 @@ export default async function ProductDetailPage({ params }: Props) {
             notice
           </p>
 
-          <section className="space-y-2">
-            <h2 className="text-[0.78rem] text-foreground">주문 전 유의사항 안내</h2>
-            <p>* 수작업으로 진행되어 각각의 모양과 크기, 색상이 조금씩 다를 수 있으며 이는 교환·환불 사유가 되지 않습니다.</p>
-            <p>* 가마 소성 과정에서 유약의 흐름이나 작은 점 등이 나타날 수 있습니다.</p>
-          </section>
+          {ceramic ? (
+            <section className="space-y-2">
+              <h2 className="text-[0.78rem] text-foreground">{CERAMIC_CARE_TITLE}</h2>
+              {CERAMIC_CARE_NOTES.map((note) => (
+                <p key={note}>* {note}</p>
+              ))}
+            </section>
+          ) : null}
 
           <section className="space-y-2">
             <h2 className="text-[0.78rem] text-foreground">배송 안내</h2>

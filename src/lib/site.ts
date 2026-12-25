@@ -31,7 +31,7 @@ export const site = {
     taxType: "간이과세자",
     postalCode: "34333",
     address: "대전광역시 대덕구 덕암로125번안길 108",
-    phone: "010-9619-0413",
+    phone: "010-2915-4916",
     ftcUrl: "https://www.ftc.go.kr/bizCommPop.do?wrkr_no=5333401727",
     hostingProvider: "Vercel Inc.",
   },

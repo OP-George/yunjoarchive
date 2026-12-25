@@ -7,6 +7,7 @@ export type ShopItem = {
   id: number;
   title: string;
   category: ShopCategory;
+  imageName: string;
   imageSrc: string;   // URL-encoded path for next/image
   detailSlug: string; // CSV F열: detail 폴더 이름
   description?: string;
@@ -16,12 +17,30 @@ export type ShopItem = {
   featured: boolean;
 };
 
-const VALID_CATEGORIES: ShopCategory[] = ["Object", "Tableware", "Pot"];
+export const VALID_CATEGORIES: ShopCategory[] = ["Object", "Tableware", "Pot"];
 
-function toCategory(raw: string): ShopCategory {
+export function toCategory(raw: string): ShopCategory {
   const v = raw.trim().toLowerCase();
   const match = VALID_CATEGORIES.find((c) => c.toLowerCase() === v);
   return match ?? "Object";
+}
+
+export function encodeProductImage(filename: string) {
+  const encodedFilename = filename
+    .split("/")
+    .map((segment) =>
+      segment
+        .split(".")
+        .map((part, idx, arr) =>
+          idx === arr.length - 1
+            ? part.toLowerCase()
+            : encodeURIComponent(part)
+        )
+        .join(".")
+    )
+    .join("/");
+
+  return `/products/images/${encodedFilename}`;
 }
 
 export function getProducts(): ShopItem[] {
@@ -59,28 +78,14 @@ export function getProducts(): ShopItem[] {
     ] = parts;
 
     const filename = imageRaw.trim();
-    // 경로 구분자(/)는 유지하고, 각 세그먼트의 한글·공백만 인코딩
-    const encodedFilename = filename
-      .split("/")
-      .map((segment) =>
-        segment
-          .split(".")
-          .map((part, idx, arr) =>
-            idx === arr.length - 1
-              ? part.toLowerCase() // 확장자 소문자 통일
-              : encodeURIComponent(part)
-          )
-          .join(".")
-      )
-      .join("/");
-
     const price = Number(priceRaw.trim());
 
     items.push({
       id: Number(numRaw.trim()),
       title: titleRaw.trim(),
       category: toCategory(categoryRaw),
-      imageSrc: `/products/images/${encodedFilename}`,
+      imageName: filename,
+      imageSrc: encodeProductImage(filename),
       detailSlug: detailRaw.trim(),
       description: descriptionRaw.trim() || undefined,
       price: Number.isFinite(price) && priceRaw.trim() ? price : undefined,

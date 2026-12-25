@@ -37,10 +37,34 @@ const COPY: Record<string, string> = {
     "라즈베리 크림소다의 색을 담은 핸드메이드 고블렛과 코스터 세트입니다.",
 };
 
+const FABRIC_SLUGS = new Set([
+  "수련 코스터",
+  "팝핑 코스터",
+  "삼베 코스터",
+  "뽀글이 티코스터",
+]);
+
+export const CERAMIC_CARE_TITLE = "도자기 제품의 특성 및 취급 시 주의 사항";
+
+export const CERAMIC_CARE_NOTES = [
+  "yunjoarchive의 전 제품은 손으로 직접 빚어 만든 수공예품으로, 작품마다 크기나 형태, 색상, 유약의 발림이 조금씩 다를 수 있습니다.",
+  "제작 공정상 유약의 뭉침이나 흐름 자국, 작은 기포 자국(핀홀), 미세한 점이나 균열이 보일 수 있습니다. 이는 도자기가 구워지는 과정에서 생기는 자연스러운 현상이며 불량이 아닙니다.",
+  "성형 과정에 따라 형태나 크기에 미세한 차이가 있을 수 있습니다.",
+  "도자기 소재는 급격한 온도 변화에 민감하므로 차가운 환경에서 뜨거운 온도와 접촉 시 파손 위험이 있습니다.",
+  "전자레인지와 식기세척기는 사용 가능하나 권장하지 않으며, 오븐과 가스레인지 사용은 불가합니다.",
+  "세척 시 부드러운 소재의 스펀지를 사용하고, 세척 후에는 물기를 완전히 말려 보관해주세요.",
+  "무광 제품의 경우 금속성 커트러리 사용 시 표면에 자국이 생길 수 있습니다.",
+  "제품의 색상은 모니터 해상도에 따라 차이가 있을 수 있습니다.",
+];
+
 export function getProductDescription(product: ShopItem) {
   return (
     product.description ||
     COPY[product.detailSlug] ||
     "yunjoarchive에서 손으로 빚어 만든 작품입니다. 수공예 특성상 크기, 형태, 색감이 조금씩 다를 수 있습니다."
   );
+}
+
+export function isCeramicProduct(product: ShopItem) {
+  return !FABRIC_SLUGS.has(product.detailSlug);
 }

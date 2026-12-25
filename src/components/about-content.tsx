@@ -128,7 +128,7 @@ export function AboutContent({
           whileInView="show"
           viewport={{ once: true, margin: "0px 0px -8% 0px" }}
         >
-          <div className="relative aspect-[3/2] overflow-hidden bg-neutral-100">
+          <Link href={plate.href} className="relative block aspect-[3/2] overflow-hidden bg-neutral-100">
             <Image
               src={plate.imageSrc}
               alt={plate.title}
@@ -136,7 +136,7 @@ export function AboutContent({
               className="object-cover"
               sizes="(max-width: 768px) 100vw, 1152px"
             />
-          </div>
+          </Link>
           <ProductCaption product={plate} />
         </motion.div>
       </section>
@@ -196,7 +196,7 @@ export function AboutContent({
           whileInView="show"
           viewport={{ once: true, margin: "0px 0px -8% 0px" }}
         >
-          <div className="relative aspect-[16/10] overflow-hidden bg-neutral-100">
+          <Link href={vase.href} className="relative block aspect-[16/10] overflow-hidden bg-neutral-100">
             <Image
               src={vase.imageSrc}
               alt={vase.title}
@@ -204,7 +204,7 @@ export function AboutContent({
               className="object-cover"
               sizes="(max-width: 768px) 100vw, 1152px"
             />
-          </div>
+          </Link>
           <ProductCaption product={vase} />
         </motion.div>
       </section>
