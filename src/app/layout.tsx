@@ -84,6 +84,7 @@ const jsonLd = [
     description: "윤조아카이브 - 핸드메이드 도자기 숍",
     url: BASE_URL,
     email: "yunjoarchive@naver.com",
+    telephone: "010-9619-0413",
     image: `${BASE_URL}/hero.jpg`,
     address: {
       "@type": "PostalAddress",

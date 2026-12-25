@@ -96,6 +96,12 @@ export default function ShippingPage() {
                   {site.email}
                 </a>
               </p>
+              <p className={bodyClass}>
+                전화:{" "}
+                <a href={`tel:${business.phone}`} className="text-foreground underline underline-offset-2">
+                  {business.phone}
+                </a>
+              </p>
             </div>
 
             <div className="border-t border-[color:var(--border)] pt-6">

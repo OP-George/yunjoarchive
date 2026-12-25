@@ -64,6 +64,11 @@ export function SiteFooter() {
             <a href={`mailto:${site.email}`} className="transition-colors hover:text-foreground">
               {site.email}
             </a>
+            {" | "}
+            전화:{" "}
+            <a href={`tel:${business.phone}`} className="transition-colors hover:text-foreground">
+              {business.phone}
+            </a>
           </p>
           <p>
             주소: {business.address} ({business.postalCode})

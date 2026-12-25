@@ -132,6 +132,12 @@ export default function TermsPage() {
                       {site.email}
                     </a>
                   </li>
+                  <li>
+                    전화:{" "}
+                    <a href={`tel:${business.phone}`} className="text-foreground underline underline-offset-2">
+                      {business.phone}
+                    </a>
+                  </li>
                 </ul>
               </div>
 

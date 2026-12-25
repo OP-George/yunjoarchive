@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Container } from "@/components/container";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "개인정보처리방침",
@@ -149,18 +150,29 @@ export default function PrivacyPage() {
               <div className={sectionClass}>
                 <h2 className={headingClass}>8. 개인정보 보호책임자</h2>
                 <ul className={`${listClass}`}>
-                  <li>상호: 윤조아카이브</li>
-                  <li>이름: 장윤정</li>
-                  <li>사업자등록번호: 533-34-01727</li>
-                  <li>통신판매업신고: 2026-대전서구-0527</li>
-                  <li>주소: 대전광역시 대덕구 덕암로125번안길 108 (34333)</li>
+                  <li>상호: {site.business.name}</li>
+                  <li>이름: {site.business.representative}</li>
+                  <li>사업자등록번호: {site.business.registrationNumber}</li>
+                  <li>통신판매업신고: {site.business.mailOrderNumber}</li>
+                  <li>
+                    주소: {site.business.address} ({site.business.postalCode})
+                  </li>
+                  <li>
+                    전화:{" "}
+                    <a
+                      href={`tel:${site.business.phone}`}
+                      className="link-underline text-foreground"
+                    >
+                      {site.business.phone}
+                    </a>
+                  </li>
                   <li>
                     이메일:{" "}
                     <a
-                      href="mailto:yunjoarchive@naver.com"
+                      href={`mailto:${site.email}`}
                       className="link-underline text-foreground"
                     >
-                      yunjoarchive@naver.com
+                      {site.email}
                     </a>
                   </li>
                 </ul>
